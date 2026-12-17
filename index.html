@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HitDeck 卡池封面方案预览 · 4 套风格 × 5 大系列</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --hd-paper: #faf8f1;
+    --hd-panel: #ffffff;
+    --hd-red: #df2317;
+    --hd-red-dark: #b51c12;
+    --hd-ink: #171717;
+    --hd-muted: #6b6b6b;
+    --hd-line: #e3e2dc;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--hd-paper);
+    color: var(--hd-ink);
+    font: 14px/1.5 Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* =========================================================
+     STICKY STYLE SWITCHER BAR (For Colleague Review)
+     ========================================================= */
+  .review-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    color: #f8fafc;
+    padding: 8px 16px;
+  }
+  .review-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .review-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1;
+  }
+  .review-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #94a3b8;
+    white-space: nowrap;
+  }
+  .sim-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 9px;
+    padding: 3px;
+    gap: 3px;
+  }
+  .sim-tabs::-webkit-scrollbar { display: none; }
+  .sim-tab {
+    flex: 0 0 auto;
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 11px;
+    border-radius: 6.5px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .sim-tab:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+  .sim-tab.active {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.24);
+  }
+  .sim-tab.is-old.active {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+  .sim-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .review-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .sim-viewport-toggle {
+    display: inline-flex;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .vp-btn {
+    border: none;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .vp-btn.active {
+    background: #ffffff;
+    color: #0f172a;
+  }
+  .copy-link-btn {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+    color: #f8fafc;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .copy-link-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+  /* =========================================================
+     1:1 LIVE HITDECK DEMO UI (modao-ui full-width desktop + mobile)
+     ========================================================= */
+  .hd-app {
+    width: 100%;
+    background: var(--hd-paper);
+    min-height: calc(100vh - 50px);
+    transition: max-width 0.22s ease;
+  }
+  .hd-app.is-mobile-sim {
+    max-width: 398px;
+    margin: 22px auto 32px;
+    border: 6px solid #1e293b;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 22px 60px rgba(15, 23, 42, 0.22);
+    min-height: auto;
+  }
+
+  /* 1. Exact Live Header */
+  .player-header {
+    position: relative;
+    width: 100%;
+    min-height: 76px;
+    padding: 14px max(24px, calc((100% - 1100px) / 2));
+    background: #ffffff;
+    border-bottom: 1px solid #deddd6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .player-header::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 4px;
+    background: #ff2e1c;
+  }
+  .brand-logo {
+    width: 136px;
+    height: auto;
+    display: block;
+    object-fit: contain;
+  }
+  .player-header-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0 auto 0 28px;
+  }
+  .player-header-nav button {
+    border: 0;
+    background: none;
+    color: #171717;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .player-header-nav button.is-current {
+    color: var(--hd-red);
+    text-decoration: underline 3px;
+    text-underline-offset: 6px;
+  }
+  .auth-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+  }
+  .header-lang {
+    font-size: 12px;
+    color: #6b6b6b;
+  }
+  .balance-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0efe8;
+    color: #171717;
+    border-radius: 40px;
+    padding: 5px 12px;
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .coin-img {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: contain;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .login-entry {
+    border: 0;
+    border-radius: 4px;
+    background: var(--hd-red);
+    color: #ffffff;
+    min-height: 36px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  /* 2. Exact Live Hero Carousel */
+  .home-hero {
+    overflow: hidden;
+    background: #ffffff;
+    padding: 18px 0 24px;
+  }
+  .home-hero-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    height: 350px;
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .hero-main {
+    position: relative;
+    flex: 0 0 525px;
+    width: 525px;
+    height: 350px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(23, 23, 23, 0.12);
+    background: #171717;
+    cursor: pointer;
+  }
+  .hero-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-side {
+    flex: 0 0 360px;
+    height: 300px;
+    border-radius: 8px;
+    overflow: hidden;
+    opacity: 0.42;
+    filter: saturate(0.85);
+    cursor: pointer;
+    transition: opacity 0.16s ease;
+  }
+  .hero-side:hover { opacity: 0.72; }
+  .hero-side img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-arrow {
+    position: absolute;
+    top: calc(50% - 24px);
+    z-index: 3;
+    width: 38px;
+    height: 48px;
+    border: 0;
+    border-radius: 6px;
+    background: rgba(23, 23, 23, 0.45);
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .hero-arrow:hover { background: rgba(23, 23, 23, 0.68); }
+  .hero-arrow.prev { left: max(20px, calc(50% - 550px)); }
+  .hero-arrow.next { right: max(20px, calc(50% - 550px)); }
+  .hero-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .hero-dot {
+    width: 72px;
+    height: 4px;
+    border: 0;
+    border-radius: 2px;
+    background: #eeeeee;
+    cursor: pointer;
+    padding: 0;
+  }
+  .hero-dot.active { background: var(--hd-red); }
+
+  /* 3. Exact Live Crimson 新品推荐 Section */
+  .home-recommendations {
+    background:
+      radial-gradient(circle at 18% 15%, rgba(255, 255, 255, 0.14), transparent 36%),
+      radial-gradient(circle at 86% 85%, rgba(255, 190, 90, 0.14), transparent 38%),
+      linear-gradient(135deg, #c81f0e 0%, #b5180a 100%);
+    padding: 36px 24px 44px;
+    color: #ffffff;
+  }
+  .recommend-inner {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+  }
+  .recommend-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .recommend-heading h2 {
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rec-arrows {
+    display: flex;
+    gap: 8px;
+  }
+  .rec-arrows button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    background: none;
+    color: #ffffff;
+    font-size: 18px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .rec-arrows button:hover { background: rgba(255, 255, 255, 0.12); }
+  .recommend-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .rec-card {
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    color: var(--hd-ink);
+    box-shadow: 0 3px 12px rgba(27, 37, 17, 0.18);
+    display: flex;
+    flex-direction: column;
+  }
+  .rec-cover {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background: #f8f6f0;
+    overflow: hidden;
+  }
+  .rec-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .rec-body {
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+  .rec-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #171717;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rec-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .rec-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--hd-red);
+    font-size: 21px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .rec-price .coin-img { width: 20px; height: 20px; }
+  .rec-stock {
+    font-size: 11px;
+    color: #555555;
+    font-variant-numeric: tabular-nums;
+  }
+  .rec-cta {
+    margin-top: auto;
+    border: 0;
+    border-radius: 4px;
+    background: var(--hd-red);
+    color: #ffffff;
+    min-height: 38px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-family: inherit;
+    width: 100%;
+  }
+  .rec-cta:hover { background: var(--hd-red-dark); }
+
+  /* 4. Exact Live Main Pool Shell (1100px max-width) */
+  .home-shell {
+    width: min(1100px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 42px 0 36px;
+  }
+  .home-filter-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--hd-line);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .home-filter-bar::-webkit-scrollbar { display: none; }
+  .home-filter-pill {
+    flex: 0 0 auto;
+    min-width: 96px;
+    min-height: 46px;
+    padding: 8px 24px;
+    border: 1px solid #cacbc6;
+    border-radius: 40px;
+    background: #ffffff;
+    color: #171717;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.12s ease;
+  }
+  .home-filter-pill:hover { border-color: var(--hd-red); }
+  .home-filter-pill.is-active {
+    background: var(--hd-red);
+    color: #ffffff;
+    border-color: var(--hd-red);
+  }
+
+  .home-filter-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding-top: 24px;
+  }
+  .home-filter-trigger {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 4px 11px;
+    border: 1px solid #171717;
+    border-radius: 4px;
+    background: #171717;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .home-quick-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    flex: 1;
+    min-width: 0;
+  }
+  .home-quick-list::-webkit-scrollbar { display: none; }
+  .home-quick-chip {
+    flex: 0 0 auto;
+    min-height: 32px;
+    padding: 4px 11px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: #e7dfd4;
+    color: #665c52;
+    font-size: 12.5px;
+    font-weight: 400;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .home-quick-chip.is-active {
+    background: #ffffff;
+    color: #171717;
+    border-color: #171717;
+    font-weight: 700;
+  }
+  .home-availability-segments {
+    flex: none;
+    display: inline-flex;
+    border: 1px solid #bcbab3;
+    border-radius: 30px;
+    padding: 3px;
+    background: #ffffff;
+  }
+  .home-availability-segments button {
+    border: 0;
+    border-radius: 30px;
+    padding: 5px 10px;
+    background: none;
+    color: #6b6b6b;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .home-availability-segments button.is-on {
+    background: #171717;
+    color: #ffffff;
+  }
+
+  .home-results-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 20px 0 16px;
+    font-size: 14px;
+    color: #6b6a65;
+  }
+  .home-results-meta strong { color: #171717; font-weight: 400; }
+  .home-price-sort {
+    border: 0;
+    background: transparent;
+    color: #171717;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 4px 2px;
+  }
+
+  /* 5. Exact Live 2-Column Pool Grid */
+  .pool-card-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .home-pool-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(27, 37, 17, 0.09);
+    transition: box-shadow 0.18s ease;
+  }
+  .home-pool-card:hover {
+    box-shadow: 0 6px 18px rgba(27, 37, 17, 0.16);
+  }
+  .pool-card-tag-strip {
+    padding: 12px 12px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .p-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 4px 7px;
+    border-radius: 4px;
+    background: #f2f1ed;
+    color: #46423e;
+    line-height: 1.2;
+  }
+  .p-tag.featured { background: #d72417; color: #ffffff; }
+  .p-tag.accent { background: #fff0f6; color: #982a65; }
+
+  .pool-card-art {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    background: #f8f6f0;
+    overflow: hidden;
+  }
+  .pool-card-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .pool-card-info {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .pool-card-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #171717;
+    line-height: 1.35;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pool-card-desc {
+    font-size: 12px;
+    color: #6b6b6b;
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pool-card-value-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    margin: 4px 0 2px;
+  }
+  .pool-card-price {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--hd-red);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .pool-card-price .coin-img { width: 24px; height: 24px; margin-right: 2px; }
+  .pool-card-price small {
+    font-size: 11px;
+    font-weight: 400;
+    color: #6b6b6b;
+    margin-left: 2px;
+  }
+  .pool-card-stock-wrap { min-width: 0; }
+  .pool-card-stock {
+    font-size: 11px;
+    color: #555555;
+    text-align: right;
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pool-card-stock strong { color: #171717; font-weight: 700; }
+  .pool-card-progress {
+    height: 5px;
+    background: #e7e7e4;
+    overflow: hidden;
+  }
+  .pool-card-progress .bar-fill {
+    height: 100%;
+    background: var(--hd-red);
+  }
+  .button-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 2px;
+  }
+  .draw-btn, .trial-btn {
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid #171717;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: filter 0.12s ease;
+  }
+  .draw-btn { background: #ffffff; color: #171717; }
+  .trial-btn { background: #171717; color: #ffffff; }
+  .draw-btn:hover, .trial-btn:hover { filter: brightness(0.93); }
+
+  .hd-footer {
+    border-top: 1px solid #e3e2dc;
+    padding: 18px 24px 28px;
+    text-align: center;
+    font-size: 12px;
+    color: #7c7a74;
+    background: #faf8f1;
+  }
+  .hd-bottom-nav {
+    display: none;
+    grid-template-columns: repeat(4, 1fr);
+    background: #ffffff;
+    border-top: 1px solid #ecece8;
+    padding: 8px 10px 10px;
+  }
+  .hd-bottom-nav button {
+    border: 0;
+    background: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    color: #171717;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .hd-bottom-nav button.is-active { color: var(--hd-red); font-weight: 700; }
+  .hd-bottom-nav .nav-ico { font-size: 18px; line-height: 1.1; }
+
+  /* Mobile Sim & Responsive Breakpoints */
+  .hd-app.is-mobile-sim .player-header { min-height: 60px; padding: 12px 14px; }
+  .hd-app.is-mobile-sim .brand-logo { width: 104px; }
+  .hd-app.is-mobile-sim .player-header-nav,
+  .hd-app.is-mobile-sim .header-lang,
+  .hd-app.is-mobile-sim .hero-side { display: none; }
+  .hd-app.is-mobile-sim .balance-chip { font-size: 12px; padding: 4px 8px; }
+  .hd-app.is-mobile-sim .balance-chip .coin-img { width: 17px; height: 17px; }
+  .hd-app.is-mobile-sim .login-entry { min-height: 32px; padding: 5px 10px; font-size: 12px; }
+  .hd-app.is-mobile-sim .home-hero { padding: 0 0 14px; }
+  .hd-app.is-mobile-sim .home-hero-stage { height: auto; padding: 0; }
+  .hd-app.is-mobile-sim .hero-main { flex: 1 1 100%; width: 100%; height: auto; aspect-ratio: 3 / 2; border-radius: 0; }
+  .hd-app.is-mobile-sim .hero-arrow.prev { left: 10px; }
+  .hd-app.is-mobile-sim .hero-arrow.next { right: 10px; }
+  .hd-app.is-mobile-sim .home-recommendations { padding: 20px 14px 24px; }
+  .hd-app.is-mobile-sim .recommend-heading h2 { font-size: 18px; }
+  .hd-app.is-mobile-sim .recommend-grid { display: flex; overflow-x: auto; gap: 12px; padding-bottom: 4px; scrollbar-width: none; }
+  .hd-app.is-mobile-sim .rec-card { flex: 0 0 76%; }
+  .hd-app.is-mobile-sim .home-shell { width: calc(100% - 28px); padding: 22px 0 20px; }
+  .hd-app.is-mobile-sim .home-filter-bar { padding-bottom: 14px; gap: 6px; }
+  .hd-app.is-mobile-sim .home-filter-pill { flex: 1; min-width: 0; min-height: 36px; padding: 6px 10px; font-size: 12px; }
+  .hd-app.is-mobile-sim .home-filter-toolbar { flex-wrap: wrap; padding-top: 14px; gap: 6px; }
+  .hd-app.is-mobile-sim .home-availability-segments { margin-left: auto; }
+  .hd-app.is-mobile-sim .pool-card-list { grid-template-columns: 1fr; gap: 16px; }
+  .hd-app.is-mobile-sim .pool-card-title { font-size: 17px; }
+  .hd-app.is-mobile-sim .hd-bottom-nav { display: grid; }
+
+  @media (max-width: 900px) {
+    .review-label, .sim-viewport-toggle { display: none; }
+    .hero-side { display: none; }
+    .home-hero-stage { height: auto; }
+    .hero-main { flex: 1 1 100%; width: 100%; max-width: 680px; height: auto; aspect-ratio: 3 / 2; }
+    .hero-arrow.prev { left: 16px; }
+    .hero-arrow.next { right: 16px; }
+    .home-filter-toolbar { flex-wrap: wrap; }
+    .home-availability-segments { margin-left: auto; }
+  }
+  @media (max-width: 640px) {
+    .review-bar { padding: 7px 10px; }
+    .copy-link-btn { display: none; }
+    .player-header { min-height: 60px; padding: 12px 14px; }
+    .brand-logo { width: 108px; }
+    .player-header-nav, .header-lang { display: none; }
+    .auth-area { gap: 10px; }
+    .balance-chip { font-size: 12px; padding: 4px 8px; }
+    .balance-chip .coin-img { width: 18px; height: 18px; }
+    .login-entry { min-height: 32px; padding: 5px 12px; font-size: 12px; }
+    .home-hero { padding: 0 0 14px; }
+    .home-hero-stage { padding: 0; }
+    .hero-main { border-radius: 0; }
+    .home-recommendations { padding: 20px 14px 24px; }
+    .recommend-heading h2 { font-size: 18px; }
+    .recommend-grid { display: flex; overflow-x: auto; gap: 12px; padding-bottom: 4px; scrollbar-width: none; }
+    .rec-card { flex: 0 0 78%; }
+    .home-shell { width: calc(100% - 28px); padding: 20px 0 24px; }
+    .home-filter-bar { padding-bottom: 14px; gap: 6px; }
+    .home-filter-pill { flex: 1; min-width: 0; min-height: 36px; padding: 6px 10px; font-size: 12px; }
+    .home-filter-toolbar { padding-top: 14px; gap: 6px; }
+    .pool-card-list { grid-template-columns: 1fr; gap: 16px; }
+    .pool-card-title { font-size: 17px; }
+    .hd-bottom-nav { display: grid; position: sticky; bottom: 0; z-index: 50; }
+  }
+
+  .hd-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 10px);
+    background: rgba(23, 23, 23, 0.92);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 999px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+    z-index: 200;
+  }
+  .hd-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 44px 16px;
+    background: #ffffff;
+    border-radius: 10px;
+    color: #6b6b6b;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky Top Style Switcher for Colleagues -->
+<div class="review-bar">
+  <div class="review-inner">
+    <div class="review-left">
+      <span class="review-label">封面风格切换</span>
+      <div class="sim-tabs" role="tablist">
+        <button class="sim-tab" data-style="s1" type="button"><span class="sim-dot" style="background:#8b5cf6"></span>① 3D礼盒</button>
+        <button class="sim-tab active" data-style="s2" type="button"><span class="sim-dot" style="background:#14b8a6"></span>② 极简玻璃</button>
+        <button class="sim-tab" data-style="s3" type="button"><span class="sim-dot" style="background:#3b82f6"></span>③ 波普漫画</button>
+        <button class="sim-tab" data-style="s4" type="button"><span class="sim-dot" style="background:#f43f5e"></span>④ 街头潮牌</button>
+        <button class="sim-tab is-old" data-style="old" type="button">🆚 线上旧版</button>
+      </div>
+    </div>
+    <div class="review-actions">
+      <div class="sim-viewport-toggle" aria-label="视图切换">
+        <button class="vp-btn active" data-vp="desktop" type="button">PC 双列</button>
+        <button class="vp-btn" data-vp="mobile" type="button">手机预览</button>
+      </div>
+      <button type="button" class="copy-link-btn" onclick="copyCurrentLink()">复制当前页签链接</button>
+    </div>
+  </div>
+</div>
+
+<!-- 1:1 Authentic Live HitDeck UI -->
+<div class="hd-app" id="hdApp">
+  <header class="player-header">
+    <img class="brand-logo" src="./assets/hitdeck-brand-logo.png" alt="HitDeck" />
+    <nav class="player-header-nav" aria-label="玩家导航">
+      <button type="button" class="is-current">抽卡机</button>
+      <button type="button" onclick="showToast('线上原版导航：盒柜')">盒柜</button>
+      <button type="button" onclick="showToast('线上原版导航：消息')">消息</button>
+      <button type="button" onclick="showToast('线上原版导航：个人中心')">个人中心</button>
+    </nav>
+    <div class="auth-area">
+      <span class="header-lang">简中 ▾</span>
+      <span class="balance-chip"><img class="coin-img" src="./assets/hitdeck-coin.png" alt="" />12,800</span>
+      <button type="button" class="login-entry" onclick="showToast('线上原版入口：登录 / 注册')">登录 / 注册</button>
+    </div>
+  </header>
+
+  <section class="home-hero" aria-label="精选活动">
+    <div class="home-hero-stage">
+      <div class="hero-side" onclick="stepHero(-1)"><img id="heroPrevImg" alt="" /></div>
+      <div class="hero-main" onclick="showToast('查看活动详情：' + currentHeroTitle)">
+        <img id="heroMainImg" alt="" />
+      </div>
+      <div class="hero-side" onclick="stepHero(1)"><img id="heroNextImg" alt="" /></div>
+      <button type="button" class="hero-arrow prev" onclick="stepHero(-1)" aria-label="上一个活动">‹</button>
+      <button type="button" class="hero-arrow next" onclick="stepHero(1)" aria-label="下一个活动">›</button>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+  </section>
+
+  <section class="home-recommendations" aria-label="新品推荐">
+    <div class="recommend-inner">
+      <div class="recommend-heading">
+        <h2>🛍 新品推荐</h2>
+        <div class="rec-arrows">
+          <button type="button" onclick="stepRec(-1)" aria-label="上一组推荐">‹</button>
+          <button type="button" onclick="stepRec(1)" aria-label="下一组推荐">›</button>
+        </div>
+      </div>
+      <div class="recommend-grid" id="recommendGrid"></div>
+    </div>
+  </section>
+
+  <main class="home-shell">
+    <nav class="home-filter-bar" id="catBar" aria-label="卡池筛选">
+      <button type="button" class="home-filter-pill is-active" data-cat="all">全部</button>
+      <button type="button" class="home-filter-pill" data-cat="pokemon">Pokemon</button>
+      <button type="button" class="home-filter-pill" data-cat="figure">手办</button>
+      <button type="button" class="home-filter-pill" data-cat="hobby">Hobby</button>
+    </nav>
+
+    <div class="home-filter-toolbar">
+      <button type="button" class="home-filter-trigger" onclick="resetFilters()">≡ 筛选</button>
+      <div class="home-quick-list" id="seriesBar" aria-label="系列快捷筛选">
+        <button type="button" class="home-quick-chip is-active" data-series="all">全部系列</button>
+        <button type="button" class="home-quick-chip" data-series="START">START · 初启</button>
+        <button type="button" class="home-quick-chip" data-series="LOOP">LOOP · 畅抽</button>
+        <button type="button" class="home-quick-chip" data-series="HIT">HIT · 高光</button>
+        <button type="button" class="home-quick-chip" data-series="CHASE">CHASE · 寻宝</button>
+        <button type="button" class="home-quick-chip" data-series="VAULT">VAULT · 金库</button>
+      </div>
+      <div class="home-availability-segments" aria-label="卡池显示方式">
+        <button type="button" data-avail="all">全部卡池</button>
+        <button type="button" class="is-on" data-avail="available">只看可抽</button>
+      </div>
+    </div>
+
+    <div class="home-results-meta">
+      <strong id="resultsMeta">共 15 个卡池</strong>
+      <select class="home-price-sort" id="priceSort" aria-label="按照入场价格排序">
+        <option value="default">排序顺序</option>
+        <option value="asc">价格升序</option>
+        <option value="desc">价格降序</option>
+      </select>
+    </div>
+
+    <section class="pool-card-list" id="poolList" aria-label="卡池列表"></section>
+  </main>
+
+  <footer class="hd-footer">
+    关于 HitDeck · 购买、抽取、配送及售后规则 · 联系客服 · 使用指南 · 帮助与投诉 · 隐私政策 · 服务条款
+  </footer>
+
+  <nav class="hd-bottom-nav" aria-label="玩家导航">
+    <button type="button" class="is-active"><span class="nav-ico">🛍</span>抽卡机</button>
+    <button type="button" onclick="showToast('盒柜')"><span class="nav-ico">📥</span>盒柜</button>
+    <button type="button" onclick="showToast('消息')"><span class="nav-ico">💬</span>消息</button>
+    <button type="button" onclick="showToast('个人中心')"><span class="nav-ico">👤</span>个人中心</button>
+  </nav>
+</div>
+
+<div class="hd-toast" id="hdToast"></div>
+
+<script>
+const OLD_CDN = {
+  '11': 'https://assets.hitdecks.me/sha256/3bb13299b156c6ecbb91a6a3c9707d1d3dd2e8775b5d19067e51c0caa1418026.webp',
+  '12': 'https://assets.hitdecks.me/sha256/96f2efb5ed13e3d7efd0dd01cb5783b9215d9c2ec18edeef3b769117a8151d17.webp',
+  '17': 'https://assets.hitdecks.me/sha256/34dd4e57ea057d62b46f6d0d961f09d884cf554b129789488722ba28aede0179.webp',
+  '9103': './assets/old_9103.webp',
+  '22': 'https://assets.hitdecks.me/sha256/8a9d191125636d5caf5265c9aad99a9147b0f0ef7285dd45f967306997555b4a.webp',
+  '56': 'https://assets.hitdecks.me/sha256/8638a251ba5bfb84ae5a15fb9f5f00daae5bbbea03ff3fe0d0f8b8a7b8faaedb.webp',
+  '13': 'https://assets.hitdecks.me/sha256/d60db0542a508895d03c996426487ebc036a829f36f403a43ccf69d0205229be.webp',
+  '52': 'https://assets.hitdecks.me/sha256/d43f0f5e905de203da88ccb6024a12852ba62da14e65ef88e3ddb2c242b323cc.webp',
+  '25': 'https://assets.hitdecks.me/sha256/62de36dea245bb3d50a29b1e8efc7079c3f90ee7cca2f05589fa76e13004e522.webp',
+  '45': 'https://assets.hitdecks.me/sha256/9510be18602bebc772a3692dc0ed6492e6b6438236a8232c1c252af9ce5e4d0f.webp',
+  '15': 'https://assets.hitdecks.me/sha256/3b95cc5539d4390628922d8b5920ec9c23e730845ea7622258bbb39ad5a170fb.webp',
+  '9':  'https://assets.hitdecks.me/sha256/7eed7cdd2acadefb18d331b4f308af725a2a4d5ff21656b01a203f943e1485f4.webp',
+  '30': 'https://assets.hitdecks.me/sha256/e34ad3aa855e9823676c1ea63b616f57aa923cefb973d31631769564516b9282.webp',
+  '65': 'https://assets.hitdecks.me/sha256/67ded792a734821e3dce0a1b16e3a08592f590709ebe9deef04ae223cfa5e25d.webp',
+  '54': 'https://assets.hitdecks.me/sha256/8f83ac867bc038ab3a7f2adbb80bb8729c67b2db46d7f8158e78fca8f2b69ba3.webp'
+};
+
+const POOLS = [
+  { id: '11', series: 'START', cat: 'pokemon', isNewbie: true, durHours: 24, limit: 100,
+    title: 'MEGA进化・新客高命中', desc: '新手池24小时限定，50%概率含750PT以上',
+    price: 500, priceStr: '500', rem: '178,566', total: '180,000', pct: 99 },
+  { id: '9103', series: 'LOOP', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
+    title: '喷火龙主奖・八成PT保底', desc: '喷火龙PSA10坐镇头奖，每抽至少含8,000PT',
+    price: 10000, priceStr: '10,000', rem: '599,905', total: '600,000', pct: 100 },
+  { id: '13', series: 'HIT', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
+    title: '喷火龙・烈焰高命中', desc: '经典高光卡池，1/2概率含850PT以上',
+    price: 500, priceStr: '500', rem: '99,980', total: '100,000', pct: 100 },
+  { id: '45', series: 'CHASE', cat: 'hobby', isNewbie: false, durHours: 0, limit: 0,
+    title: 'PS5 Pro・终极主机赏', desc: '约1/299含高阶奖，约1/1000把PS5 Pro带走',
+    price: 500, priceStr: '500', rem: '99,486', total: '100,000', pct: 99 },
+  { id: '30', series: 'VAULT', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
+    title: '烈空坐／骑拉帝纳・双龙赏', desc: '骑拉帝纳、烈空坐登场，1/5概率含63,200PT以上',
+    price: 40000, priceStr: '40,000', rem: '600', total: '600', pct: 100 },
+  { id: '52', series: 'HIT', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 50,
+    title: '冰伊布／梦幻・PSA10珍藏', desc: '冰伊布、梦幻PSA10登场，约1/1.8概率含16,000PT以上',
+    price: 10000, priceStr: '10,000', rem: '9,988', total: '10,000', pct: 100 },
+  { id: '12', series: 'START', cat: 'pokemon', isNewbie: true, durHours: 168, limit: 500,
+    title: '伊布家族・新客好运赏', desc: '新手池7日限定，约90%概率含500PT以上',
+    price: 500, priceStr: '500', rem: '197,776', total: '200,000', pct: 99 },
+  { id: '17', series: 'START', cat: 'pokemon', isNewbie: true, durHours: 168, limit: 500,
+    title: '皮卡丘・新客三抽一', desc: '新手池7日限定，约1/3概率含2,500PT以上',
+    price: 1000, priceStr: '1,000', rem: '198,796', total: '200,000', pct: 99 },
+  { id: '22', series: 'LOOP', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
+    title: '伊布家族・稀有收藏', desc: '伊布家族高稀有卡登场，约68%概率含4,375PT以上',
+    price: 3500, priceStr: '3,500', rem: '59,966', total: '60,000', pct: 100 },
+  { id: '56', series: 'LOOP', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 20,
+    title: '皮卡丘／喷火龙／梦幻・同框', desc: '皮卡丘、喷火龙、梦幻齐聚，约70%概率含20,415PT以上',
+    price: 15000, priceStr: '15,000', rem: '9,950', total: '10,000', pct: 100 },
+  { id: '25', series: 'HIT', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
+    title: '人气卡盒・五抽一赏', desc: '快龙、皮卡丘齐聚，1/5概率含二等奖以上',
+    price: 5000, priceStr: '5,000', rem: '4,979', total: '5,000', pct: 100 },
+  { id: '15', series: 'CHASE', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
+    title: '伊布家族・全员登场', desc: '伊布家族人气卡齐聚，1/10概率含1,400PT以上',
+    price: 500, priceStr: '500', rem: '99,950', total: '100,000', pct: 100 },
+  { id: '9', series: 'CHASE', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
+    title: '梦幻VS超梦・巅峰对决', desc: '梦幻对决超梦，1/10概率含550PT以上',
+    price: 250, priceStr: '250', rem: '499,968', total: '500,000', pct: 100 },
+  { id: '65', series: 'VAULT', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
+    title: '暴鲤龙装扮皮卡丘・豪华赏', desc: '暴鲤龙装扮皮卡丘坐镇，约1/46.7概率含PSA10实物',
+    price: 85000, priceStr: '85,000', rem: '173', total: '560', pct: 31 },
+  { id: '54', series: 'VAULT', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 3,
+    title: '冰伊布／喷火龙・双星珍藏', desc: '限量500份全员保底PSA10，1/10概率含56,000PT以上',
+    price: 20000, priceStr: '20,000', rem: '499', total: '500', pct: 100 }
+];
+
+const HERO_IDS = ['13', '30', '45'];
+const REC_PAGES = [
+  ['52', '22', '65'],
+  ['25', '56', '54']
+];
+
+// Read optional URL params (?style=s2&series=LOOP)
+const params = new URLSearchParams(window.location.search);
+const validStyles = ['s1', 's2', 's3', 's4', 'old'];
+const validSeries = ['all', 'START', 'LOOP', 'HIT', 'CHASE', 'VAULT'];
+
+let currentStyle = validStyles.includes(params.get('style')) ? params.get('style') : 's2';
+let currentSeries = validSeries.includes(params.get('series')) ? params.get('series') : 'all';
+let currentCat = 'all';
+let currentSort = 'default';
+let heroIndex = 0;
+let recPage = 0;
+let currentHeroTitle = '';
+let toastTimer = null;
+
+function getPoolById(id) { return POOLS.find(p => p.id === id); }
+function getCoverSrc(style, poolId) {
+  if (style === 'old') return OLD_CDN[poolId] || '';
+  return `./assets/covers/${style}_${poolId}.jpg`;
+}
+
+function showToast(msg) {
+  const t = document.getElementById('hdToast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function syncUrl() {
+  try {
+    const u = new URL(window.location.href);
+    u.searchParams.set('style', currentStyle);
+    if (currentSeries === 'all') u.searchParams.delete('series');
+    else u.searchParams.set('series', currentSeries);
+    window.history.replaceState({}, '', u.toString());
+  } catch (e) {}
+}
+
+function copyCurrentLink() {
+  syncUrl();
+  const url = window.location.href;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(() => showToast('已复制当前视图链接，可直接发给同事'));
+  } else {
+    showToast('当前链接：' + url);
+  }
+}
+
+function renderLiveTags(p) {
+  const typeLabel = p.isNewbie ? '新手池' : '常驻池';
+  const typeTone  = p.isNewbie ? 'accent' : '';
+  const durLabel  = p.durHours === 24 ? '24小时限定' : (p.durHours >= 48 ? `${p.durHours / 24}日限定` : '长期开放');
+  const durTone   = p.durHours === 0 ? 'featured' : '';
+  const limLabel  = p.limit > 0 ? `限${p.limit}抽` : '不限抽';
+  const limTone   = p.limit > 0 ? 'accent' : '';
+  const tags = (p.durHours === 0 && !p.isNewbie)
+    ? [[durLabel, durTone], [typeLabel, typeTone], [limLabel, limTone]]
+    : [[typeLabel, typeTone], [durLabel, durTone], [limLabel, limTone]];
+  return tags.map(([txt, tone]) => `<span class="p-tag ${tone}">${txt}</span>`).join('');
+}
+
+function renderHero() {
+  heroIndex = ((heroIndex % HERO_IDS.length) + HERO_IDS.length) % HERO_IDS.length;
+  const prevId = HERO_IDS[(heroIndex - 1 + HERO_IDS.length) % HERO_IDS.length];
+  const curId  = HERO_IDS[heroIndex];
+  const nextId = HERO_IDS[(heroIndex + 1) % HERO_IDS.length];
+
+  currentHeroTitle = getPoolById(curId).title;
+  document.getElementById('heroPrevImg').src = getCoverSrc(currentStyle, prevId);
+  document.getElementById('heroMainImg').src = getCoverSrc(currentStyle, curId);
+  document.getElementById('heroNextImg').src = getCoverSrc(currentStyle, nextId);
+
+  document.getElementById('heroDots').innerHTML = HERO_IDS.map((_, i) =>
+    `<button type="button" class="hero-dot ${i === heroIndex ? 'active' : ''}" onclick="setHero(${i})" aria-label="活动 ${i + 1}"></button>`
+  ).join('');
+}
+
+function stepHero(d) { heroIndex += d; renderHero(); }
+function setHero(i) { heroIndex = i; renderHero(); }
+
+function renderRecommend() {
+  recPage = ((recPage % REC_PAGES.length) + REC_PAGES.length) % REC_PAGES.length;
+  const ids = REC_PAGES[recPage];
+  document.getElementById('recommendGrid').innerHTML = ids.map(id => {
+    const p = getPoolById(id);
+    return `
+      <article class="rec-card">
+        <div class="rec-cover"><img src="${getCoverSrc(currentStyle, id)}" alt="${p.title}" loading="lazy" /></div>
+        <div class="rec-body">
+          <div class="rec-title">${p.title}</div>
+          <div class="rec-row">
+            <span class="rec-price"><img class="coin-img" src="./assets/hitdeck-coin.png" alt="" />${p.priceStr}</span>
+            <span class="rec-stock">剩 ${p.rem}</span>
+          </div>
+          <button type="button" class="rec-cta" onclick="showToast('已点击单抽：${p.title}')">单抽</button>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function stepRec(d) { recPage += d; renderRecommend(); }
+
+function renderPools() {
+  let list = POOLS.slice();
+  if (currentCat !== 'all') list = list.filter(p => p.cat === currentCat);
+  if (currentSeries !== 'all') list = list.filter(p => p.series === currentSeries);
+  if (currentSort === 'asc') list.sort((a, b) => a.price - b.price);
+  else if (currentSort === 'desc') list.sort((a, b) => b.price - a.price);
+
+  document.getElementById('resultsMeta').textContent = `共 ${list.length} 个卡池`;
+
+  const container = document.getElementById('poolList');
+  if (!list.length) {
+    container.innerHTML = `<div class="empty-state">当前分类下暂无样本卡池 · <a href="javascript:void(0)" onclick="resetFilters()" style="color:#df2317;font-weight:700;">查看全部 15 个卡池</a></div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(p => `
+    <article class="home-pool-card">
+      <div class="pool-card-tag-strip">${renderLiveTags(p)}</div>
+      <div class="pool-card-art">
+        <img src="${getCoverSrc(currentStyle, p.id)}" alt="${p.title}" loading="lazy" />
+      </div>
+      <div class="pool-card-info">
+        <div class="pool-card-title">${p.title}</div>
+        <div class="pool-card-desc">${p.desc}</div>
+        <div class="pool-card-value-row">
+          <div class="pool-card-price">
+            <img class="coin-img" src="./assets/hitdeck-coin.png" alt="" />${p.priceStr}<small>/次</small>
+          </div>
+          <div class="pool-card-stock-wrap">
+            <div class="pool-card-stock">剩余 <strong>${p.rem}</strong> / ${p.total}</div>
+            <div class="pool-card-progress"><div class="bar-fill" style="width:${p.pct}%"></div></div>
+          </div>
+        </div>
+        <div class="button-row">
+          <button type="button" class="draw-btn" onclick="showToast('单抽：${p.title} (${p.priceStr} PT)')">单抽</button>
+          <button type="button" class="trial-btn" onclick="showToast('10连抽：${p.title}')">10连抽</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function resetFilters() {
+  currentCat = 'all';
+  currentSeries = 'all';
+  currentSort = 'default';
+  document.getElementById('priceSort').value = 'default';
+  document.querySelectorAll('#catBar .home-filter-pill').forEach(b => b.classList.toggle('is-active', b.dataset.cat === 'all'));
+  document.querySelectorAll('#seriesBar .home-quick-chip').forEach(b => b.classList.toggle('is-active', b.dataset.series === 'all'));
+  syncUrl();
+  renderPools();
+}
+
+function renderAll() {
+  document.querySelectorAll('.sim-tab').forEach(b => b.classList.toggle('active', b.dataset.style === currentStyle));
+  document.querySelectorAll('#seriesBar .home-quick-chip').forEach(b => b.classList.toggle('is-active', b.dataset.series === currentSeries));
+  syncUrl();
+  renderHero();
+  renderRecommend();
+  renderPools();
+}
+
+document.querySelectorAll('.sim-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    currentStyle = btn.dataset.style;
+    renderAll();
+  });
+});
+
+document.querySelectorAll('.vp-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.vp-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('hdApp').classList.toggle('is-mobile-sim', btn.dataset.vp === 'mobile');
+  });
+});
+
+document.querySelectorAll('#catBar .home-filter-pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#catBar .home-filter-pill').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    currentCat = btn.dataset.cat;
+    renderPools();
+  });
+});
+
+document.querySelectorAll('#seriesBar .home-quick-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#seriesBar .home-quick-chip').forEach(b => b.classList.remove('is-active'));
+    btn.classList.add('is-active');
+    currentSeries = btn.dataset.series;
+    syncUrl();
+    renderPools();
+  });
+});
+
+document.getElementById('priceSort').addEventListener('change', (e) => {
+  currentSort = e.target.value;
+  renderPools();
+});
+
+document.querySelectorAll('.home-availability-segments button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.home-availability-segments button').forEach(b => b.classList.remove('is-on'));
+    btn.classList.add('is-on');
+  });
+});
+
+renderAll();
+</script>
+</body>
+</html>
