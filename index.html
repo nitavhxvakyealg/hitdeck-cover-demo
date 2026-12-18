@@ -875,6 +875,7 @@
     <div class="review-left">
       <span class="review-label">封面风格切换</span>
       <div class="sim-tabs" role="tablist">
+        <button class="sim-tab" data-style="s5" type="button"><span class="sim-dot" style="background:#facc15"></span>✨ 潮漫融合</button>
         <button class="sim-tab" data-style="s1" type="button"><span class="sim-dot" style="background:#8b5cf6"></span>① 3D礼盒</button>
         <button class="sim-tab active" data-style="s2" type="button"><span class="sim-dot" style="background:#14b8a6"></span>② 极简玻璃</button>
         <button class="sim-tab" data-style="s3" type="button"><span class="sim-dot" style="background:#3b82f6"></span>③ 波普漫画</button>
@@ -1058,12 +1059,14 @@ const REC_PAGES = [
   ['25', '56', '54']
 ];
 
-// Read optional URL params (?style=s2&series=LOOP)
+const S5_IDS = ['11', '9103', '13', '45', '30', '12'];
+
+// Read optional URL params (?style=s5&series=LOOP)
 const params = new URLSearchParams(window.location.search);
-const validStyles = ['s1', 's2', 's3', 's4', 'old'];
+const validStyles = ['s5', 's1', 's2', 's3', 's4', 'old'];
 const validSeries = ['all', 'START', 'LOOP', 'HIT', 'CHASE', 'VAULT'];
 
-let currentStyle = validStyles.includes(params.get('style')) ? params.get('style') : 's2';
+let currentStyle = validStyles.includes(params.get('style')) ? params.get('style') : 's5';
 let currentSeries = validSeries.includes(params.get('series')) ? params.get('series') : 'all';
 let currentCat = 'all';
 let currentSort = 'default';
@@ -1140,7 +1143,9 @@ function setHero(i) { heroIndex = i; renderHero(); }
 
 function renderRecommend() {
   recPage = ((recPage % REC_PAGES.length) + REC_PAGES.length) % REC_PAGES.length;
-  const ids = REC_PAGES[recPage];
+  const ids = currentStyle === 's5'
+    ? (recPage === 0 ? ['11', '9103', '13'] : ['45', '30', '12'])
+    : REC_PAGES[recPage];
   document.getElementById('recommendGrid').innerHTML = ids.map(id => {
     const p = getPoolById(id);
     return `
@@ -1162,7 +1167,9 @@ function renderRecommend() {
 function stepRec(d) { recPage += d; renderRecommend(); }
 
 function renderPools() {
-  let list = POOLS.slice();
+  let list = currentStyle === 's5'
+    ? S5_IDS.map(id => getPoolById(id))
+    : POOLS.slice();
   if (currentCat !== 'all') list = list.filter(p => p.cat === currentCat);
   if (currentSeries !== 'all') list = list.filter(p => p.series === currentSeries);
   if (currentSort === 'asc') list.sort((a, b) => a.price - b.price);
