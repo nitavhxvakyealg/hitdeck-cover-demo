@@ -950,9 +950,9 @@
         <button type="button" class="home-quick-chip is-active" data-series="all">全部系列</button>
         <button type="button" class="home-quick-chip" data-series="START">START · 初启</button>
         <button type="button" class="home-quick-chip" data-series="LOOP">LOOP · 畅抽</button>
-        <button type="button" class="home-quick-chip" data-series="HIT">HIT · 高光</button>
+        <button type="button" class="home-quick-chip" data-series="STAR">STAR · 星选</button>
         <button type="button" class="home-quick-chip" data-series="CHASE">CHASE · 寻宝</button>
-        <button type="button" class="home-quick-chip" data-series="VAULT">VAULT · 金库</button>
+        <button type="button" class="home-quick-chip" data-series="PRIME">PRIME · 臻选</button>
       </div>
       <div class="home-availability-segments" aria-label="卡池显示方式">
         <button type="button" data-avail="all">全部卡池</button>
@@ -1012,16 +1012,16 @@ const POOLS = [
   { id: '9103', series: 'LOOP', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
     title: '喷火龙主奖・八成PT保底', desc: '喷火龙PSA10坐镇头奖，每抽至少含8,000PT',
     price: 10000, priceStr: '10,000', rem: '599,905', total: '600,000', pct: 100 },
-  { id: '13', series: 'HIT', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
-    title: '喷火龙・烈焰高命中', desc: '经典高光卡池，1/2概率含850PT以上',
+  { id: '13', series: 'STAR', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
+    title: '喷火龙・烈焰高命中', desc: '经典星选卡池，1/2概率含850PT以上',
     price: 500, priceStr: '500', rem: '99,980', total: '100,000', pct: 100 },
   { id: '45', series: 'CHASE', cat: 'hobby', isNewbie: false, durHours: 0, limit: 0,
     title: 'PS5 Pro・终极主机赏', desc: '约1/299含高阶奖，约1/1000把PS5 Pro带走',
     price: 500, priceStr: '500', rem: '99,486', total: '100,000', pct: 99 },
-  { id: '30', series: 'VAULT', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
+  { id: '30', series: 'PRIME', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
     title: '烈空坐／骑拉帝纳・双龙赏', desc: '骑拉帝纳、烈空坐登场，1/5概率含63,200PT以上',
     price: 40000, priceStr: '40,000', rem: '600', total: '600', pct: 100 },
-  { id: '52', series: 'HIT', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 50,
+  { id: '52', series: 'STAR', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 50,
     title: '冰伊布／梦幻・PSA10珍藏', desc: '冰伊布、梦幻PSA10登场，约1/1.8概率含16,000PT以上',
     price: 10000, priceStr: '10,000', rem: '9,988', total: '10,000', pct: 100 },
   { id: '12', series: 'START', cat: 'pokemon', isNewbie: true, durHours: 168, limit: 500,
@@ -1036,7 +1036,7 @@ const POOLS = [
   { id: '56', series: 'LOOP', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 20,
     title: '皮卡丘／喷火龙／梦幻・同框', desc: '皮卡丘、喷火龙、梦幻齐聚，约70%概率含20,415PT以上',
     price: 15000, priceStr: '15,000', rem: '9,950', total: '10,000', pct: 100 },
-  { id: '25', series: 'HIT', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
+  { id: '25', series: 'STAR', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
     title: '人气卡盒・五抽一赏', desc: '快龙、皮卡丘齐聚，1/5概率含二等奖以上',
     price: 5000, priceStr: '5,000', rem: '4,979', total: '5,000', pct: 100 },
   { id: '15', series: 'CHASE', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
@@ -1045,10 +1045,10 @@ const POOLS = [
   { id: '9', series: 'CHASE', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
     title: '梦幻VS超梦・巅峰对决', desc: '梦幻对决超梦，1/10概率含550PT以上',
     price: 250, priceStr: '250', rem: '499,968', total: '500,000', pct: 100 },
-  { id: '65', series: 'VAULT', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
+  { id: '65', series: 'PRIME', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 0,
     title: '暴鲤龙装扮皮卡丘・豪华赏', desc: '暴鲤龙装扮皮卡丘坐镇，约1/46.7概率含PSA10实物',
     price: 85000, priceStr: '85,000', rem: '173', total: '560', pct: 31 },
-  { id: '54', series: 'VAULT', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 3,
+  { id: '54', series: 'PRIME', cat: 'pokemon', isNewbie: false, durHours: 0, limit: 3,
     title: '冰伊布／喷火龙・双星珍藏', desc: '限量500份全员保底PSA10，1/10概率含56,000PT以上',
     price: 20000, priceStr: '20,000', rem: '499', total: '500', pct: 100 }
 ];
@@ -1064,7 +1064,7 @@ const S5_IDS = ['11', '9103', '13', '45', '30', '12'];
 // Read optional URL params (?style=s5&series=LOOP)
 const params = new URLSearchParams(window.location.search);
 const validStyles = ['s5', 's1', 's2', 's3', 's4', 'old'];
-const validSeries = ['all', 'START', 'LOOP', 'HIT', 'CHASE', 'VAULT'];
+const validSeries = ['all', 'START', 'LOOP', 'STAR', 'CHASE', 'PRIME'];
 
 let currentStyle = validStyles.includes(params.get('style')) ? params.get('style') : 's5';
 let currentSeries = validSeries.includes(params.get('series')) ? params.get('series') : 'all';
@@ -1078,7 +1078,7 @@ let toastTimer = null;
 function getPoolById(id) { return POOLS.find(p => p.id === id); }
 function getCoverSrc(style, poolId) {
   if (style === 'old') return OLD_CDN[poolId] || '';
-  return `./assets/covers/${style}_${poolId}.jpg?v=3`;
+  return `./assets/covers/${style}_${poolId}.jpg?v=4`;
 }
 
 function showToast(msg) {
