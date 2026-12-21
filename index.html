@@ -952,7 +952,7 @@
         <button type="button" class="home-quick-chip" data-series="LOOP">LOOP · 輕鬆連抽</button>
         <button type="button" class="home-quick-chip" data-series="STAR">STAR · 高頻出閃</button>
         <button type="button" class="home-quick-chip" data-series="CHASE">CHASE · 歐氣衝刺</button>
-        <button type="button" class="home-quick-chip" data-series="PRIME">PRIME · 鎮櫃之寶</button>
+        <button type="button" class="home-quick-chip" data-series="PRIME">PRIME · 頂級典藏</button>
       </div>
       <div class="home-availability-segments" aria-label="卡池显示方式">
         <button type="button" data-avail="all">全部卡池</button>
@@ -1078,7 +1078,7 @@ let toastTimer = null;
 function getPoolById(id) { return POOLS.find(p => p.id === id); }
 function getCoverSrc(style, poolId) {
   if (style === 'old') return OLD_CDN[poolId] || '';
-  return `./assets/covers/${style}_${poolId}.jpg?v=6`;
+  return `./assets/covers/${style}_${poolId}.jpg?v=7`;
 }
 
 function showToast(msg) {
