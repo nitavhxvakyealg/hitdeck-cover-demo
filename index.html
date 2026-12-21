@@ -1078,7 +1078,7 @@ let toastTimer = null;
 function getPoolById(id) { return POOLS.find(p => p.id === id); }
 function getCoverSrc(style, poolId) {
   if (style === 'old') return OLD_CDN[poolId] || '';
-  return `./assets/covers/${style}_${poolId}.jpg?v=5`;
+  return `./assets/covers/${style}_${poolId}.jpg?v=6`;
 }
 
 function showToast(msg) {
